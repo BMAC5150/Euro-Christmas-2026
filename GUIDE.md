@@ -211,6 +211,7 @@ Because ICE 101 runs as LH 3607, it can be added to the Lufthansa booking as Luf
 - **Apps:** Eurostar, SNCF Connect, Bonjour RATP, DB Navigator, KVB (Cologne transit), American, Lufthansa.
 - **Pickpockets:** RER B, Metro line 1, Gare du Nord, crowded markets.
 - **Border:** EU Entry/Exit System biometric registration at first Schengen entry (CDG, Dec 1). No border check on the Eurostar Paris → Cologne.
+- **FRA border control, Dec 6:** LH438 leaves Schengen, so passports go through exit border control at FRA, with EES recording for US citizens. Fraport says EES may increase waiting times; self-service EES kiosks are being added in stages ([Frankfurt Airport](https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-controls/border-control.html), checked 2026-11-28).
 - **Sunday hours:** no Paris day in this plan is a Sunday. In Cologne, Sunday Dec 6 is departure only.
 
 # BOOKING CHECKLIST

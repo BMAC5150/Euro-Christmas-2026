@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Paris Köln">
-<meta name="theme-color" content="#F4F6F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101413" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,12 +15,13 @@
 <style>
 /* Layout: single column, sticky-free header, fixed bottom tab bar. Quiet fir-green accent, system faces (work offline on iPhone). */
 :root {
-  --bg: #F4F6F4; --surface: #FFFFFF; --ink: #18201D; --muted: #5C6964; --line: #DCE2DE;
+  --bg: #F6F1E7; --surface: #FFFDF8; --ink: #1E1C18; --muted: #66625A; --line: #E6DDCC;
   --accent: #2B5E4E; --accent-soft: #E2EEE9;
   --warn: #8A5200; --warn-bg: #FAEFD9; --bad: #A32D26; --bad-bg: #FAE5E2;
-  --tab: rgba(244,246,244,.92);
+  --tab: rgba(246,241,231,.94);
   --berry: #9E2B3A; --gold: #B08A3E; --pine: #1F4D3F; --pine-2: #2F6B56; --on-pine: #F4F1E8; --on-pine-k: #E6CB8A;
-  --glow-a: rgba(43,94,78,.10); --glow-b: rgba(158,43,58,.07);
+  --glow-a: rgba(43,94,78,.13); --glow-b: rgba(158,43,58,.10);
+  --gold-soft: #F4E7C8; --berry-soft: #F7E3E5;
   --f-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
   --f-head: ui-serif, "New York", Georgia, "Times New Roman", serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -30,14 +31,14 @@
   --accent: #82C2AC; --accent-soft: #1E2E29;
   --warn: #E9B45C; --warn-bg: #2C2414; --bad: #F08B81; --bad-bg: #321A19;
   --berry: #E58A96; --gold: #D9B86A; --pine: #1B3A31; --pine-2: #24503F; --on-pine: #EEF1EC; --on-pine-k: #E2C47C;
-  --glow-a: rgba(130,194,172,.10); --glow-b: rgba(229,138,150,.07);
+  --glow-a: rgba(130,194,172,.12); --glow-b: rgba(229,138,150,.10); --gold-soft: #2E2716; --berry-soft: #33191D;
   --tab: rgba(16,20,19,.92); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #101413; --surface: #181E1C; --ink: #E7ECEA; --muted: #98A6A0; --line: #29322F;
   --accent: #82C2AC; --accent-soft: #1E2E29;
   --warn: #E9B45C; --warn-bg: #2C2414; --bad: #F08B81; --bad-bg: #321A19;
   --berry: #E58A96; --gold: #D9B86A; --pine: #1B3A31; --pine-2: #24503F; --on-pine: #EEF1EC; --on-pine-k: #E2C47C;
-  --glow-a: rgba(130,194,172,.10); --glow-b: rgba(229,138,150,.07);
+  --glow-a: rgba(130,194,172,.12); --glow-b: rgba(229,138,150,.10); --gold-soft: #2E2716; --berry-soft: #33191D;
   --tab: rgba(16,20,19,.92); color-scheme: dark }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -150,7 +151,13 @@ dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; m
 .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Christmas touches: pine and berry glows, gold hairline, pine gradient on the next-booking card */
-.top::after { content: ""; display: block; height: 1px; margin-top: 12px; background: linear-gradient(90deg, var(--gold), var(--berry) 55%, transparent); opacity: .7; }
+/* Garland of small lights under each page header */
+.top::after { content: ""; display: block; height: 7px; margin-top: 12px;
+  background: radial-gradient(circle 3px at 6px 50%, var(--berry) 98%, transparent) 0 0 / 42px 7px repeat-x,
+              radial-gradient(circle 3px at 20px 50%, var(--gold) 98%, transparent) 0 0 / 42px 7px repeat-x,
+              radial-gradient(circle 3px at 34px 50%, var(--accent) 98%, transparent) 0 0 / 42px 7px repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent); mask-image: linear-gradient(90deg, #000 60%, transparent); }
+h1::after { content: " ✦"; color: var(--gold); font-size: .55em; vertical-align: .45em; }
 h3 { color: var(--berry); }
 .next { background: linear-gradient(135deg, var(--pine), var(--pine-2)); color: var(--on-pine); }
 .next-k { color: var(--on-pine-k); }
@@ -160,7 +167,25 @@ h3 { color: var(--berry); }
 .status { color: var(--pine-2); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status { color: var(--accent); } }
 :root[data-theme="dark"] .status { color: var(--accent); }
-.tabbar a.on span { border-bottom: 2px solid var(--berry); padding-bottom: 1px; }
+.tabbar a.on { color: var(--berry); }
+.tabbar a.on span { border-bottom: 2px solid var(--gold); padding-bottom: 1px; }
+.tabbar { border-top-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+/* Coloured top edge on lists and cards: pine by default, bookings rotate berry / pine / gold */
+.list, .card { border-top: 3px solid var(--pine-2); }
+.cards .card:nth-child(3n+1) { border-top-color: var(--berry); }
+.cards .card:nth-child(3n+3) { border-top-color: var(--gold); }
+section:nth-of-type(3n+2) > .list { border-top-color: var(--berry); }
+section:nth-of-type(3n+3) > .list { border-top-color: var(--gold); }
+.fixed .time { color: var(--pine-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fixed .time { color: var(--accent); } }
+:root[data-theme="dark"] .fixed .time { color: var(--accent); }
+.fixed.warn .time { color: var(--warn); }
+.days li:nth-child(even) .dn { color: var(--pine-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .days li:nth-child(even) .dn { color: var(--accent); } }
+:root[data-theme="dark"] .days li:nth-child(even) .dn { color: var(--accent); }
+.days a.is-today { background: linear-gradient(90deg, var(--gold-soft), var(--surface) 70%); }
+.status { background: var(--gold-soft); }
+.copy { color: var(--berry); background: var(--berry-soft); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -752,6 +777,7 @@ var INFO = [
     { t: "Apps", d: "Eurostar, SNCF Connect, Bonjour RATP, DB Navigator, KVB, American, Lufthansa." },
     { t: "Pickpockets", d: "RER B, Metro line 1, Gare du Nord, crowded markets." },
     { t: "Border", d: "EES biometric registration at CDG on Dec 1. No border check on the Eurostar to Cologne." },
+    { t: "FRA border control, Dec 6", d: "LH438 leaves Schengen, so passports go through exit border control at FRA. US citizens are recorded in the Entry-Exit System (EES); Fraport says EES may increase waiting times. Self-service EES kiosks are being added in stages, not at every checkpoint.", w: [["FRA border control", "https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-controls/border-control.html"]], src: [S("Frankfurt Airport", "https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-controls/border-control.html", "2026-11-28")] },
     { t: "Sunday", d: "No Paris day is a Sunday. Cologne, Sun Dec 6: departure only; shops closed." }
   ] },
   { h: "Eat in Paris", items: [
@@ -960,7 +986,7 @@ function Info() {
     ${INFO.map(function (g) {
       return html`<section key=${g.h}><h3>${g.h}</h3><ul className="list">${g.items.map(function (o, i) { return html`<${OptRow} key=${i} o=${o}/>`; })}</ul></section>`;
     })}
-    <p className="foot">Content from GUIDE.md, revised 26 Nov 2026. All times CET unless marked CST.</p>
+    <p className="foot">Content from GUIDE.md, revised 28 Nov 2026. All times CET unless marked CST.</p>
   </div>`;
 }
 
