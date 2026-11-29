@@ -641,7 +641,7 @@ var DAYS = [
     flags: [
       { k: "warn", t: "Public-sector strike", d: "Eight unions; mainly schools, hospitals, town halls. No SNCF or RATP call for the day, but CGT notices are open at both. Forecasts due Mon Nov 30 around 17:00.", src: [SRC.strike, SRC.mobil, SRC.retard] },
       { k: "closed", t: "Louvre and Orangerie closed", d: "Both close on Tuesdays.", src: [SRC.louvre, SRC.orang] },
-      { k: "info", t: "Apartment entry", d: "Glass door to the left of restaurant \"Apycem\" (code: see Bookings). 1st floor, apartment 12 (door code + padlock: see Bookings). Nov 30 night is booked, so it is yours on arrival.", src: [SRC.host] }
+      { k: "info", t: "Apartment entry", d: "Glass door to the left of restaurant \"Apycem\" with code 2404. 1st floor, apartment 12: door code 331 496 728 + padlock. Wi-Fi Flybox-2539 / awmNEDjYdnc4. Nov 30 night is booked, so it is yours on arrival.", src: [SRC.host] }
     ],
     fixed: [
       { at: "2026-12-01T09:05:00+01:00", t: "AA48 arrives CDG Terminal 2A", d: "EU Entry/Exit System biometric registration at passport control.", p: P.cdg, src: [SRC.aaShot] }
@@ -748,14 +748,14 @@ var DAYS = [
 /* ---------- bookings ---------- */
 var BOOKINGS = [
   { t: "AA48 · DFW → CDG", when: "Mon Nov 30, 16:45 CST → Tue Dec 1, 09:05", status: "Booked", rows: [
-      ["Record locator", "Private copy / American app"], ["Departs", "DFW Terminal D, Gate D36"], ["Arrives", "CDG Terminal 2A"],
+      ["Record locator", "KTVQGA"], ["Departs", "DFW Terminal D, Gate D36"], ["Arrives", "CDG Terminal 2A"],
       ["Aircraft / class", "777-200 (772) · Business"], ["Travelers", "Judy and Bruce MacMillan"],
-      ["AAdvantage / KTN", "Private copy only"] ], p: P.cdg, src: [SRC.aaShot, SRC.fs48],
+      ["AAdvantage / KTN", "Judy: AA 5L68N82, KTN 156137718 · Bruce: AA 41V54M6, KTN 156054835"] ], p: P.cdg, src: [SRC.aaShot, SRC.fs48],
     note: "Confirm times in the American app; schedule sites show the timetable, not your ticket." },
   { t: "Paris Airbnb", when: "Nov 30 after 15:00 → Dec 4 by 11:00 (plan 10:00)", status: "Booked, paid", rows: [
       ["Confirmation", "HMJ5A9ZB8J"], ["Listing", "1BR near Louvre (booked by Judy)"], ["Host", "Amelie (co-hosts Amelie & Benoit)"],
-      ["Street door", "Glass door left of restaurant Apycem · code in private copy"], ["Apartment", "1st floor, apt 12 · door code in private copy + padlock"],
-      ["Wi-Fi", "Private copy only"], ["Paid", "$1,061.92 on Nov 23"],
+      ["Street door", "Glass door left of restaurant Apycem · code 2404"], ["Apartment", "1st floor, apt 12 · door code 331 496 728 + padlock"],
+      ["Wi-Fi", "Flybox-2539 · password awmNEDjYdnc4"], ["Paid", "$1,061.92 on Nov 23"],
       ["Cancellation", "Partial refund before Nov 30, 15:00"] ],
     tel: [["Amelie", "+33 6 08 02 12 90", "+33608021290"]], p: P.apt, src: [SRC.abnb, SRC.host] },
   { t: "Eurostar 9435 · Paris → Köln", when: "Fri Dec 4, 11:53 → 15:14", status: "Booked", rows: [
