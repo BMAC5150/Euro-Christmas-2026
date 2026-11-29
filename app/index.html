@@ -571,7 +571,14 @@ var SRC = {
   wx: S("paristourism.org", "https://www.paristourism.org/paris-in-december/"),
   esShot: S("Eurostar booking screenshot (project files)", ""),
   trav: S("Travelocity itinerary PDF (project files)", ""),
-  abnb: S("Airbnb confirmation email (sent 2026-11-23)", "")
+  abnb: S("Airbnb confirmation email (sent 2026-11-23)", ""),
+  aaShot: S("AA trip details screenshot (uploaded 2026-11-29)", "", "2026-11-29"),
+  host: S("Host message, Amelie & Benoit (uploaded 2026-11-29)", "", "2026-11-29"),
+  janou: S("Gault&Millau", "https://fr.gaultmillau.com/en/restaurants/chez-janou", "2026-11-29"),
+  janouW: S("Chez Janou", "https://www.chezjanou.com/", "2026-11-29"),
+  clerS: S("Snippets of Paris (updated 2025-04-03)", "https://snippetsofparis.com/rue-cler-paris/", "2026-11-29"),
+  clerP: S("Paris Insider's Guide", "https://www.parisinsidersguide.com/rue-cler-paris-market-street-guide.html", "2026-11-29"),
+  clerR: S("Rick Steves", "https://www.ricksteves.com/watch-read-listen/read/articles/rue-cler-paris-market-101", "2026-11-29")
 };
 
 /* ---------- places ---------- */
@@ -597,6 +604,8 @@ var P = {
   orsay: { n: "Esplanade Valéry Giscard d'Estaing, 75007", u: M("Musée d'Orsay") },
   mam: { n: "11 Avenue du Président Wilson, 75116", u: M("Musée d'Art Moderne de Paris") },
   champs: { n: "Avenue des Champs-Élysées", u: M("Avenue des Champs-Élysées, Paris") },
+  janou: { n: "2 rue Roger Verlomme, 75003", u: M("Chez Janou", "2 rue Roger Verlomme, 75003 Paris") },
+  cler: { n: "Rue Cler, 75007", u: M("Rue Cler, 75007 Paris") },
   citroen: { n: "Parc André-Citroën, 75015", u: M("Parc André-Citroën, Paris") },
   chezg: { n: "1 rue du Mail, 75002", u: M("Chez Georges", "1 rue du Mail, 75002 Paris") },
   tourn: { n: "6 rue des Tournelles, 75004", u: M("Bistrot des Tournelles", "6 rue des Tournelles, 75004 Paris") },
@@ -621,7 +630,7 @@ var DAYS = [
   { id: 0, date: "2026-11-30", dow: "Mon", label: "Nov 30", title: "Travel day", city: "Dallas → Paris",
     flags: [],
     fixed: [
-      { at: "2026-11-30T16:45:00-06:00", tz: "CST", t: "AA48 departs DFW", d: "16:45 CST. Arrives CDG Tue Dec 1, 09:05.", p: P.dfw, src: [SRC.fs48] },
+      { at: "2026-11-30T16:45:00-06:00", tz: "CST", t: "AA48 departs DFW", d: "16:45 CST, Terminal D, Gate D36. Boeing 777-200 (772), Business. Arrives CDG Terminal 2A Tue Dec 1, 09:05.", p: P.dfw, src: [SRC.aaShot] },
       { at: "2026-11-30T15:00:00+01:00", t: "Paris Airbnb check-in opens", d: "After 15:00. The Nov 30 night is booked, so the apartment is yours on arrival Dec 1.", p: P.apt, src: [SRC.abnb] }
     ],
     notes: ["Strike traffic forecasts for Dec 1 are due today around 17:00 Paris time (10:00 CST)."],
@@ -631,10 +640,11 @@ var DAYS = [
   { id: 1, date: "2026-12-01", dow: "Tue", label: "Dec 1", title: "Day 1", city: "Paris",
     flags: [
       { k: "warn", t: "Public-sector strike", d: "Eight unions; mainly schools, hospitals, town halls. No SNCF or RATP call for the day, but CGT notices are open at both. Forecasts due Mon Nov 30 around 17:00.", src: [SRC.strike, SRC.mobil, SRC.retard] },
-      { k: "closed", t: "Louvre and Orangerie closed", d: "Both close on Tuesdays.", src: [SRC.louvre, SRC.orang] }
+      { k: "closed", t: "Louvre and Orangerie closed", d: "Both close on Tuesdays.", src: [SRC.louvre, SRC.orang] },
+      { k: "info", t: "Apartment entry", d: "Glass door to the left of restaurant \"Apycem\" (code: see Bookings). 1st floor, apartment 12 (door code + padlock: see Bookings). Nov 30 night is booked, so it is yours on arrival.", src: [SRC.host] }
     ],
     fixed: [
-      { at: "2026-12-01T09:05:00+01:00", t: "AA48 arrives CDG Terminal 2A", d: "EU Entry/Exit System biometric registration at passport control.", p: P.cdg, src: [SRC.fs48] }
+      { at: "2026-12-01T09:05:00+01:00", t: "AA48 arrives CDG Terminal 2A", d: "EU Entry/Exit System biometric registration at passport control.", p: P.cdg, src: [SRC.aaShot] }
     ],
     transit: [
       { t: "Taxi CDG → Right Bank", d: "Official flat fare €56, from the official rank.", src: [SRC.taxi] },
@@ -673,6 +683,7 @@ var DAYS = [
       { t: "Orangerie, \"Monet, peindre le temps\"", w: "https://www.musee-orangerie.fr/en", d: "Sept 30, 2026 – Jan 25, 2027. 09:00–18:00, closed Tuesdays.", p: P.orang, src: [SRC.orang] },
       { t: "Musée d'Orsay, late opening", w: "https://www.musee-orsay.fr/en", d: "Until 21:45. \"Mary Cassatt, The Independent\", Oct 6, 2026 – Jan 31, 2027, timed slot. Also Bartholdi and the Statue of Liberty.", p: P.orsay, src: [SRC.musa, SRC.orsay, SRC.orsayP] },
       { t: "Kerry James Marshall: The Histories", w: "https://www.mam.paris.fr/en", d: "Musée d'Art Moderne de Paris, through Jan 24, 2027.", p: P.mam, src: [SRC.mam] },
+      { t: "Rue Cler market street (any Paris day)", d: "7th arr., partly pedestrian, between Av. de La Motte-Picquet and Av. de La Bourdonnais; Métro École Militaire (line 8). Fromagerie, fishmonger (La Sablaise), Italian deli (Davoli), bakery, wine shop, Pralus (Praluline brioche), À la Mère de Famille (chocolate), Café du Marché. Shops usually open weekdays and Saturday until about 20:00; many closed Mondays; Sunday mornings only, until about 14:00. Picnic shop here and eat on the Champ de Mars.", p: P.cler, src: [SRC.clerS, SRC.clerP, SRC.clerR] },
       { t: "Champs-Élysées and Place Vendôme", d: "Christmas market Nov 22 – Jan 4, Concorde to Rond-Point. Lights from 17:00 daily through Jan 4.", p: P.champs, src: [SRC.champs, SRC.lights, SRC.vend] },
       { t: "Les Féeries de Noël, Parc André-Citroën", d: "18:00–22:00, about €21.90. Opening date Dec 3 or 4 unconfirmed.", p: P.citroen, src: [SRC.feer], flag: "warn" },
       { t: "Chez Georges", d: "Bistro.", p: P.chezg, src: [SRC.chezg] },
@@ -737,13 +748,16 @@ var DAYS = [
 /* ---------- bookings ---------- */
 var BOOKINGS = [
   { t: "AA48 · DFW → CDG", when: "Mon Nov 30, 16:45 CST → Tue Dec 1, 09:05", status: "Booked", rows: [
-      ["Record locator", null, "pending"], ["Arrives", "CDG Terminal 2A"] ], p: P.cdg, src: [SRC.fs48],
+      ["Record locator", "Private copy / American app"], ["Departs", "DFW Terminal D, Gate D36"], ["Arrives", "CDG Terminal 2A"],
+      ["Aircraft / class", "777-200 (772) · Business"], ["Travelers", "Judy and Bruce MacMillan"],
+      ["AAdvantage / KTN", "Private copy only"] ], p: P.cdg, src: [SRC.aaShot, SRC.fs48],
     note: "Confirm times in the American app; schedule sites show the timetable, not your ticket." },
   { t: "Paris Airbnb", when: "Nov 30 after 15:00 → Dec 4 by 11:00 (plan 10:00)", status: "Booked, paid", rows: [
-      ["Confirmation", "HMJ5A9ZB8J"], ["Listing", "1BR near Louvre (booked by Judy)"], ["Host", "Amelie"],
-      ["Door code", null, "pending from host"], ["Paid", "$1,061.92 on Nov 23"],
+      ["Confirmation", "HMJ5A9ZB8J"], ["Listing", "1BR near Louvre (booked by Judy)"], ["Host", "Amelie (co-hosts Amelie & Benoit)"],
+      ["Street door", "Glass door left of restaurant Apycem · code in private copy"], ["Apartment", "1st floor, apt 12 · door code in private copy + padlock"],
+      ["Wi-Fi", "Private copy only"], ["Paid", "$1,061.92 on Nov 23"],
       ["Cancellation", "Partial refund before Nov 30, 15:00"] ],
-    tel: [["Amelie", "+33 6 08 02 12 90", "+33608021290"]], p: P.apt, src: [SRC.abnb] },
+    tel: [["Amelie", "+33 6 08 02 12 90", "+33608021290"]], p: P.apt, src: [SRC.abnb, SRC.host] },
   { t: "Eurostar 9435 · Paris → Köln", when: "Fri Dec 4, 11:53 → 15:14", status: "Booked", rows: [
       ["Booking ref", null, "pending"], ["Class", "Premier · 2 × senior"], ["Seats", "Coach 21, seats 82 (Bruce) and 83 (Judy)"],
       ["Lounge", "From 09:53, 22 Rue de Dunkerque"] ], p: P.gdn, src: [SRC.esShot, SRC.es] },
@@ -762,9 +776,8 @@ var BOOKINGS = [
 /* ---------- to do ---------- */
 var TODO = [
   { id: "ice", g: "Need BMAC", t: "Book ICE 101", d: "Sun Dec 6, Köln Hbf 06:54 → FRA 07:49." },
-  { id: "amelie", g: "Need BMAC", t: "Message Amelie", d: "Dec 1 arrival about 10:30; ask for entry instructions.", tel: ["+33 6 08 02 12 90", "+33608021290"] },
   { id: "nh", g: "Need BMAC", t: "Email NH Collection by Wed Dec 2, 15:00", d: "Arrival about 15:45 Fri Dec 4, conf 2609346640.", mail: "nhcollectionkoelnmediapark@nh-hotels.com" },
-  { id: "locators", g: "Need BMAC", t: "Add record locators", d: "AA48, LH438, Eurostar booking ref." },
+  { id: "locators", g: "Need BMAC", t: "Add record locators", d: "LH438, Eurostar booking ref." },
   { id: "nd", g: "Reservations", t: "Notre-Dame free slot", d: "Same day, Dec 1." },
   { id: "louvre", g: "Reservations", t: "Louvre timed ticket", d: "Wed Dec 2, evening. €32." },
   { id: "bday", g: "Reservations", t: "Birthday dinner", d: "Wed Dec 2. Le Hide takes reservations by phone only.", tel: ["Le Hide · +33 1 45 74 15 81", "+33145741581"] },
@@ -794,6 +807,7 @@ var INFO = [
     { t: "Bûche de Noël", d: "Galeries Lafayette Le Gourmet; palace-hotel versions in the Michelin selection.", src: [S("Michelin", "https://guide.michelin.com/fr/fr/article/news-and-views/meilleures-buches-noel-selection")] },
     { t: "Bredele, crémant, foie gras, gingerbread", d: "Gare de l'Est Alsatian market, Dec 2–18." },
     { t: "Bistro", d: "Bistrot Paul Bert (11th), Le Bon Georges (9th), Chez Georges (2nd).", w: [["Paul Bert", "https://bistrotpaulbert.fr/en"], ["Le Bon Georges", "https://www.lebongeorges.paris/"]], src: [S("Paris by Mouth", "https://parisbymouth.com/category/food-style/classic-french/")] },
+    { t: "Chez Janou (3rd)", d: "Provençal bistro with a pastis list, near Place des Vosges. Open daily, Sunday included: 12:00–14:00 and 19:00–23:30. Lunch formule €18; chocolate mousse €9. Reservations: 01 42 72 28 41.", p: P.janou, tel: ["01 42 72 28 41", "+33142722841"], w: [["Chez Janou", "https://www.chezjanou.com/"]], src: [SRC.janou, SRC.janouW] },
     { t: "Natural wine", d: "Le Baratin (20th).", src: [S("Vogue", "https://www.vogue.com/article/best-restaurants-in-paris")] }
   ] },
   { h: "Eat in Cologne", items: [
@@ -1056,7 +1070,7 @@ function Info() {
     ${INFO.map(function (g) {
       return html`<section key=${g.h}><h3>${g.h}</h3><ul className="list">${g.items.map(function (o, i) { return html`<${OptRow} key=${i} o=${o}/>`; })}</ul></section>`;
     })}
-    <p className="foot">Content from GUIDE.md, revised 28 Nov 2026. All times CET unless marked CST.</p>
+    <p className="foot">Content from GUIDE.md, revised 29 Nov 2026. All times CET unless marked CST.</p>
   </div>`;
 }
 
