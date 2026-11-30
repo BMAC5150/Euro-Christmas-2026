@@ -652,7 +652,7 @@ var DAYS = [
     ],
     transit: [
       { t: "Taxi CDG → Right Bank", d: "Official flat fare €56, from the official rank.", src: [SRC.taxi] },
-      { t: "RER B", d: "€14, 30–45 min. RATP expects no strike impact on RER on Dec 1.", src: [SRC.rer, SRC.afp] }
+      { t: "RER B to the apartment", d: "Station: Aéroport CDG 2 TGV, signed \"Paris par train\"; it is a walk from Terminal 2A. Any train toward Paris (Robinson / Saint-Rémy-lès-Chevreuse) to Châtelet–Les Halles: €14, 30–45 min; check that the platform screen lists Châtelet. Exit toward Forum des Halles / Rue du Pont-Neuf. No. 58 is on Rue Saint-Honoré just south of the Forum, about 300 m (5 min walk; estimate, check in Apple Maps). RATP expects no strike impact on Dec 1. RER B works this week are late evening only (CDG–Châtelet from 22:45, buses replace trains), not the Dec 1 morning.", p: P.apt, src: [SRC.rer, SRC.afp, S("Ligne B works booklet, Sep–Dec 2026", "https://maligneb.fr/wp-content/uploads/2026/09/Livret-info-travaux-septembre-a-decembre-2026.pdf", "2026-11-30"), S("CDG Facile, Châtelet–Les Halles", "https://cdgfacile.com/en/chatelet-les-halles-station/", "2026-11-30")] }
     ],
     options: [
       { t: "Notre-Dame", w: "https://www.notredamedeparis.fr/en/", d: "Free entry. Optional free timed slots open a few hours ahead; no paid tickets.", p: P.nd, src: [SRC.nd] },
@@ -760,7 +760,8 @@ var BOOKINGS = [
       ["Confirmation", "HMJ5A9ZB8J"], ["Listing", "1BR near Louvre (booked by Judy)"], ["Host", "Amelie (co-hosts Amelie & Benoit)"],
       ["Street door", "Glass door left of restaurant Apycem · code 2404"], ["Apartment", "1st floor, apt 12 · door code 331 496 728 + padlock"],
       ["Wi-Fi", "Flybox-2539 · password awmNEDjYdnc4"], ["Paid", "$1,061.92 on Nov 23"],
-      ["Cancellation", "Partial refund before Nov 30, 15:00"] ],
+      ["Cancellation", "Partial refund before Nov 30, 15:00"],
+      ["From CDG", "RER B to Châtelet–Les Halles (€14, 30–45 min), then about 300 m on foot. Taxi: €56 flat fare. Details on Dec 1."] ],
     tel: [["Amelie", "+33 6 08 02 12 90", "+33608021290"]], p: P.apt, src: [SRC.abnb, SRC.host] },
   { t: "Eurostar 9435 · Paris → Köln", when: "Fri Dec 4, 11:53 → 15:14", status: "Booked", rows: [
       ["Booking ref", null, "pending"], ["Class", "Premier · 2 × senior"], ["Seats", "Coach 21, seats 82 (Bruce) and 83 (Judy)"],
