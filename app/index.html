@@ -1141,7 +1141,16 @@ ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
 </script>
 <script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+  // Reload once when a new deploy's service worker takes over, and check for one each time the app comes to the foreground.
+  var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (hadController && !reloaded) { reloaded = true; location.reload(); }
+  });
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reg.update(); });
+    });
+  });
 }
 </script>
 </body></html>
