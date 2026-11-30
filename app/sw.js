@@ -14,12 +14,12 @@ self.addEventListener("activate", (e) => {
     .then(() => self.clients.claim()));
 });
 
-// Network first for the page (picks up guide updates when online), cache first for the rest.
+// Network first for the page, bypassing the HTTP cache (picks up guide updates when online); cache first for the rest.
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then((res) => {
+    e.respondWith(fetch(req, { cache: "no-store" }).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put("./index.html", copy));
       return res;
