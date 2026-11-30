@@ -526,6 +526,9 @@ var SRC = {
   strike: S("The Local France", "https://www.thelocal.fr/20261120/french-unions-call-new-strike-for-december"),
   mobil: S("MobilityCenter", "https://mobilitycenter.fr/greve-1er-decembre-2026-fonction-publique-sncf-ratp-preavis-ouverts/"),
   retard: S("En retard, chef", "https://enretardchef.fr/en/strike/2026-12-01"),
+  afp: S("France Info / AFP (Nov 29)", "https://www.shango.media/france-info-la-mobilisation-sociale-du-1er-decembre-naura-pas-dimpact-sur-les-transports-selon-la-sncf-et-la-ratp-12098618", "2026-11-30"),
+  larue: S("TF1info via S. Larue (Nov 29)", "https://stephanelarue.com/greve-de-mardi-tgv-metro-et-rer-sans-perturbation-prevue-des-cantines-fermees/", "2026-11-30"),
+  route: S("Sortir à Paris (updated Nov 30, 09:36)", "https://www.sortiraparis.com/en/news/in-paris/articles/359706-december-1-demonstration-in-paris-what-is-the-route", "2026-11-30"),
   taxi: S("taxisroissy.fr", "https://www.taxisroissy.fr/en/cdg-taxi-fares/"),
   rer: S("uncompromised.travel", "https://uncompromised.travel/paris-airport-pickup-cdg"),
   nd: S("Notre-Dame de Paris", "https://www.notredamedeparis.fr/en/visit/reservation-free/"),
@@ -633,13 +636,14 @@ var DAYS = [
       { at: "2026-11-30T16:45:00-06:00", tz: "CST", t: "AA48 departs DFW", d: "16:45 CST, Terminal D, Gate D36. Boeing 777-200 (772), Business. Arrives CDG Terminal 2A Tue Dec 1, 09:05.", p: P.dfw, src: [SRC.aaShot] },
       { at: "2026-11-30T15:00:00+01:00", t: "Paris Airbnb check-in opens", d: "After 15:00. The Nov 30 night is booked, so the apartment is yours on arrival Dec 1.", p: P.apt, src: [SRC.abnb] }
     ],
-    notes: ["Strike traffic forecasts for Dec 1 are due today around 17:00 Paris time (10:00 CST)."],
-    noteSrc: [SRC.retard],
+    notes: ["Check RATP / SNCF traffic forecasts and the station-closure list for Dec 1, due this evening, around 17:00 Paris time (10:00 CST). RATP and SNCF expect no strike impact."],
+    noteSrc: [SRC.retard, SRC.route],
     options: [] },
 
   { id: 1, date: "2026-12-01", dow: "Tue", label: "Dec 1", title: "Day 1", city: "Paris",
     flags: [
-      { k: "warn", t: "Public-sector strike", d: "Eight unions; mainly schools, hospitals, town halls. No SNCF or RATP call for the day, but CGT notices are open at both. Forecasts due Mon Nov 30 around 17:00.", src: [SRC.strike, SRC.mobil, SRC.retard] },
+      { k: "info", t: "Strike: no transport impact expected", d: "Public-sector strike (eight unions; schools, nurseries, town halls). RATP says no impact on Métro and RER; SNCF expects TGV, Intercités and regional trains to run as planned (both \"a priori\"). CGT notices stay open (RATP since Sept 28; rail through Dec 15). DGAC has asked for no flight cuts (from BMAC's Nov 30 update; not found in the sources checked).", src: [SRC.afp, SRC.larue, SRC.mobil] },
+      { k: "warn", t: "Paris march, République → Nation, from 14:00", d: "Expected along Boulevard Voltaire (11th), about 14:00–19:00; route not yet confirmed by the police prefecture. Afternoon road closures and bus detours in the 11th. Station closures are usually announced the evening before; on Nov 5 RATP closed Oberkampf, Saint-Ambroise, Voltaire, Charonne, Rue des Boulets and Richard-Lenoir (lines 5 and 9). To Nation, use lines 1, 2 or RER A. Your Paris options (1st, 4th, 5th) are outside the route.", src: [SRC.route] },
       { k: "closed", t: "Louvre and Orangerie closed", d: "Both close on Tuesdays.", src: [SRC.louvre, SRC.orang] },
       { k: "info", t: "Apartment entry", d: "Glass door to the left of restaurant \"Apycem\" with code 2404. 1st floor, apartment 12: door code 331 496 728 + padlock. Wi-Fi Flybox-2539 / awmNEDjYdnc4. Nov 30 night is booked, so it is yours on arrival.", src: [SRC.host] }
     ],
@@ -648,7 +652,7 @@ var DAYS = [
     ],
     transit: [
       { t: "Taxi CDG → Right Bank", d: "Official flat fare €56, from the official rank.", src: [SRC.taxi] },
-      { t: "RER B", d: "€14, 30–45 min. Subject to the open strike notices.", src: [SRC.rer] }
+      { t: "RER B", d: "€14, 30–45 min. RATP expects no strike impact on RER on Dec 1.", src: [SRC.rer, SRC.afp] }
     ],
     options: [
       { t: "Notre-Dame", w: "https://www.notredamedeparis.fr/en/", d: "Free entry. Optional free timed slots open a few hours ahead; no paid tickets.", p: P.nd, src: [SRC.nd] },
