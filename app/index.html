@@ -807,6 +807,10 @@ var INFO = [
     { t: "FRA border control, Dec 6", d: "LH438 leaves Schengen, so passports go through exit border control at FRA. US citizens are recorded in the Entry-Exit System (EES); Fraport says EES may increase waiting times. Self-service EES kiosks are being added in stages, not at every checkpoint.", w: [["FRA border control", "https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-controls/border-control.html"]], src: [S("Frankfurt Airport", "https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-controls/border-control.html", "2026-11-28")] },
     { t: "Sunday", d: "No Paris day is a Sunday. Cologne, Sun Dec 6: departure only; shops closed." }
   ] },
+  { h: "Shopping", items: [
+    { t: "Flabelus · Rue du Marché Saint-Honoré (1st)", d: "Spanish brand: velvet friulane slippers, ballet flats, Mary Janes and loafers, about €110–255. About 15 min walk west along Rue Saint-Honoré from the apartment (estimate). Hours not published for this shop; Sunday not stated.", p: { n: "1 Rue du Marché Saint-Honoré, 75001", u: "https://maps.apple.com/?q=Flabelus&address=1%20Rue%20du%20March%C3%A9%20Saint-Honor%C3%A9%2C%2075001%20Paris" }, tel: ["+33 6 64 62 72 43", "+33664627243"], src: [S("Indagare", "https://indagare.com/shop/flabelus-saint-honore", "2026-11-30"), S("Do It in Paris (2024-05-14)", "https://doitinparis.com/en/boutique-flabelus-paris-26880", "2026-11-30")] },
+    { t: "Flabelus · Rue Bonaparte (6th)", d: "Saint-Germain-des-Prés shop. Mon–Sat 10:30–18:30 (2024 article); Sunday not stated.", p: { n: "45 Rue Bonaparte, 75006", u: "https://maps.apple.com/?q=Flabelus&address=45%20Rue%20Bonaparte%2C%2075006%20Paris" }, tel: ["+33 6 64 62 64 63", "+33664626463"], src: [S("Do It in Paris (2024-05-14)", "https://doitinparis.com/en/boutique-flabelus-paris-26880", "2026-11-30"), S("Indagare", "https://indagare.com/shop/flabelus-bonaparte", "2026-11-30")] }
+  ] },
   { h: "Restaurants · Paris", items: [
     {"t": "Le Saint-Régis (breakfast) · 4th, Île Saint-Louis", "d": "Brasserie; Métro Pont Marie (line 7). Open daily 07:00–02:00, Sunday included. Eggs (Benedict, poached, Norwegian) €14.50–19.50; Sunday brunch. Article is from 2022; hours and prices may have changed.", "p": {"n": "6 Rue Jean du Bellay, 75004", "u": "https://maps.apple.com/?q=Le%20Saint-R%C3%A9gis&address=6%20Rue%20Jean%20du%20Bellay%2C%2075004%20Paris"}, "src": [{"l": "Sortir à Paris (article 2022-01-27)", "u": "https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/articles/269861-le-saint-regis-la-brasserie-100-parisienne-de-l-ile-saint-louis", "c": "2026-11-29"}]},
     {"t": "Chez Janou · 3rd, near Place des Vosges", "d": "Provençal bistro with a pastis list. Open daily, Sunday included: 12:00–14:00 and 19:00–23:30. Lunch formule €18; chocolate mousse €9.", "p": {"n": "2 rue Roger Verlomme, 75003", "u": "https://maps.apple.com/?q=Chez%20Janou&address=2%20rue%20Roger%20Verlomme%2C%2075003%20Paris"}, "src": [{"l": "Gault&Millau", "u": "https://fr.gaultmillau.com/en/restaurants/chez-janou", "c": "2026-11-29"}, {"l": "Chez Janou", "u": "https://www.chezjanou.com/", "c": "2026-11-29"}], "w": "https://www.chezjanou.com/", "tel": ["01 42 72 28 41", "+33142722841"]},
@@ -1087,7 +1091,7 @@ function Todo() {
 
 function Info() {
   return html`<div>
-    <header className="top"><h1>Info</h1><div className="sub">Practical, restaurants and food</div></header>
+    <header className="top"><h1>Info</h1><div className="sub">Practical, shopping, restaurants and food</div></header>
     ${INFO.map(function (g) {
       return html`<section key=${g.h}><h3>${g.h}</h3><ul className="list">${g.items.map(function (o, i) { return html`<${OptRow} key=${i} o=${o}/>`; })}</ul></section>`;
     })}
